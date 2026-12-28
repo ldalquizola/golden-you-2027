@@ -1,0 +1,9 @@
+{
+  "name": "Golden You 2027",
+  "short_name": "Golden You",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#17152c",
+  "theme_color": "#17152c",
+  "description": "A personal companion for faith, wellness, learning and wealth."
+}
