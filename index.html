@@ -20,22 +20,40 @@ p{line-height:1.55}.muted,small{color:var(--muted)}.quote{font:16px/1.7 Georgia,
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);border-radius:14px;padding:13px}.stat strong{display:block;font-size:25px;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}
 label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#17152c;color:var(--text);font:inherit}textarea{min-height:75px}
 button.primary{background:var(--gold);color:#211b2e;border:0;border-radius:12px;padding:12px 16px;font-weight:750;width:100%;margin-top:12px}
-button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:8px}
 .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.check{display:flex;align-items:center;gap:9px;padding:8px 0}.check input{width:auto;accent-color:var(--gold)}
 .log{border-top:1px solid var(--line);padding:10px 0}.pill{display:inline-block;background:#42365a;color:#e8d9ff;padding:4px 9px;border-radius:20px;font-size:11px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}.progress{height:9px;background:#17152c;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--gold);width:0}
 @media(min-width:600px){main{padding-top:18px}.grid.three{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header><div class="eyebrow">A YEAR OF FAITH • GROWTH • ABUNDANCE</div><h1>Golden You 2027</h1><p>I am not chasing gold. I am becoming golden. ✨</p></header>
 <nav id="nav">
-<button class="active" data-tab="today">Today</button><button data-tab="wellness">Wellness</button><button data-tab="growth">Growth</button><button data-tab="faith">Faith</button><button data-tab="wealth">Wealth</button>
+<button class="active" data-tab="dashboard">Dashboard</button><button data-tab="today">Today</button><button data-tab="wellness">Wellness</button><button data-tab="growth">Growth</button><button data-tab="faith">Faith</button><button data-tab="wealth">Wealth</button><button data-tab="investments">Investments</button>
 </nav>
 <main>
-<section id="today" class="tab active">
-<div class="card"><span class="pill">YOUR DAILY RESET</span><h2>Good day, Golden You 💜</h2><p id="todayDate" class="muted"></p><p class="quote">“I prayed. I planned. I learned. I worked. I lived. I received.”</p></div>
-<div class="card"><h2>Daily checklist</h2>
+<section id="dashboard" class="tab active">
+<div class="card"><span class="pill">YOUR 2027 GROWTH DASHBOARD</span><h2>Good day, Golden You 💜</h2><p id="dashDate" class="muted"></p><p class="quote">Plant gently. Grow steadily. Celebrate every little win.</p></div>
+<div class="card"><h2>Today's progress</h2><div class="grid">
+<div class="stat"><strong id="dashChecks">0/7</strong><span>Daily checklist</span></div>
+<div class="stat"><strong id="dashLearning">0 min</strong><span>Learning today</span></div>
+<div class="stat"><strong id="dashWellness">0 min</strong><span>Movement today</span></div>
+<div class="stat"><strong id="dashRewards">₱0</strong><span>Lesson rewards earned</span></div>
+</div><div class="progress"><span id="dailyProgress"></span></div><small id="progressCaption">Every small step counts.</small></div>
+<div class="card"><h2>Learning balance</h2><div class="grid three">
+<div class="stat"><strong id="dashFoundation">0</strong><span>Foundation minutes</span></div>
+<div class="stat"><strong id="dashNonMedical">0</strong><span>Non-medical minutes</span></div>
+<div class="stat"><strong id="dashMedical">0</strong><span>Medical minutes</span></div>
+</div><p class="muted">A gentle target: 15 minutes in each learning track.</p></div>
+<div class="card"><h2>Monthly seeds 🌱</h2><div class="grid">
+<div class="stat"><strong id="monthLessons">0</strong><span>Lessons completed this month</span></div>
+<div class="stat"><strong id="monthMovement">0</strong><span>Movement minutes this month</span></div>
+</div></div>
+<div class="card"><h2>Golden reminder</h2><p class="quote">You are building a life, not racing a clock. Your learning, wellness, faith and financial habits all matter.</p></div>
+</section>
+<section id="today" class="tab">
+<div class="card"><span class="pill">YOUR DAILY RESET</span><h2>Daily checklist</h2><p id="todayDate" class="muted"></p>
 <div id="dailyChecks">
 <label class="check"><input type="checkbox"> Read morning prayer</label>
 <label class="check"><input type="checkbox"> Read today's manifestation</label>
@@ -44,30 +62,30 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <label class="check"><input type="checkbox"> Learn something new</label>
 <label class="check"><input type="checkbox"> Morning skincare and sun protection</label>
 <label class="check"><input type="checkbox"> Evening self-care and reflection</label>
-</div></div>
+</div><button class="primary" id="saveChecks">Save today's checklist</button><p id="checkStatus" class="muted"></p></div>
 <div class="card"><h2>Today's intention</h2><p class="quote">Progress over perfection. Gratitude over comparison. Faith over fear.</p></div>
 </section>
 <section id="wellness" class="tab">
 <div class="card"><h2>Body & Wellness tracker</h2><p class="muted">Every kind of movement counts. Record minutes and steps separately—Tai Chi and yoga count even when they add few steps.</p>
-<div class="grid">
-<div class="stat"><strong id="weekMinutes">0</strong><span>Active minutes this week</span></div>
-<div class="stat"><strong id="weekSteps">0</strong><span>Steps logged this week</span></div>
-</div>
-<form id="activityForm">
-<label>Activity</label><select id="activity"><option>Walking</option><option>Dance</option><option>Tai Chi</option><option>Strength training</option><option>Yoga / Stretching</option><option>Cycling</option><option>Swimming</option><option>Stairs / Hiking</option><option>Other</option></select>
-<div class="row"><div><label>Minutes</label><input id="minutes" type="number" min="0" placeholder="e.g. 30" required></div><div><label>Steps (optional)</label><input id="steps" type="number" min="0" placeholder="e.g. 3000"></div></div>
-<label>Intensity</label><select id="intensity"><option>Light</option><option selected>Moderate</option><option>Vigorous</option></select>
-<label>How did you feel? (optional)</label><input id="feeling" placeholder="Energized, relaxed, tired...">
-<button class="primary">Save activity</button>
-</form></div>
+<div class="grid"><div class="stat"><strong id="weekMinutes">0</strong><span>Active minutes this week</span></div><div class="stat"><strong id="weekSteps">0</strong><span>Steps logged this week</span></div></div>
+<form id="activityForm"><label>Activity</label><select id="activity"><option>Walking</option><option>Dance</option><option>Tai Chi</option><option>Strength training</option><option>Yoga / Stretching</option><option>Cycling</option><option>Swimming</option><option>Stairs / Hiking</option><option>Other</option></select>
+<div class="row"><div><label>Minutes</label><input id="minutes" type="number" min="1" placeholder="e.g. 30" required></div><div><label>Steps (optional)</label><input id="steps" type="number" min="0" placeholder="e.g. 3000"></div></div>
+<label>Intensity</label><select id="intensity"><option>Light</option><option selected>Moderate</option><option>Vigorous</option></select><label>How did you feel? (optional)</label><input id="feeling" placeholder="Energized, relaxed, tired..."><button class="primary">Save activity</button></form></div>
 <div class="card"><h2>Activity history</h2><div id="activityHistory" class="muted">No activities logged yet.</div></div>
 <div class="card"><h2>Gentle weekly guide</h2><p>Starting point: aim toward 150 minutes of moderate activity per week, building gradually. Include strength work twice weekly if comfortable. Rest and recovery count too.</p><p class="muted">Targets are flexible, not pass-or-fail rules.</p></div>
 </section>
 <section id="growth" class="tab">
-<div class="card"><h2>Mind & AI / Data Analytics</h2><p>Build practical skills in Excel, Power Query, Power BI, SQL, statistics and AI-assisted reporting.</p><h3>2027 learning roadmap</h3>
-<ul><li>Jan–Mar: Excel, Power Query, Power BI dashboards</li><li>Apr–Jun: SQL, analysis and AI tools</li><li>Jul–Sep: advanced Power BI, healthcare analytics and statistics</li><li>Oct–Dec: reporting automation and portfolio project</li></ul></div>
-<div class="card"><h2>Nursing & Medical Learning</h2><p>Clinical assessment, pharmacology, terminology, geriatric and long-term care, chronic disease, evidence-based practice, infection prevention, patient safety and documentation.</p><h3>Weekly study rhythm · 5 hours</h3><p>Mon 1h data • Tue 1h nursing • Wed 1h practical AI • Thu 30m case study • Sat 1h project • Sun 30m review.</p></div>
-<div class="card"><h2>Small steps, real progress</h2><p>Save one useful note, exercise or portfolio idea each week. Consistency over perfection.</p></div>
+<div class="card"><h2>🌱 Three learning tracks</h2><p>Small daily sessions are enough. Your suggested target is 15 minutes per track—not a pressure-filled one-hour requirement.</p>
+<form id="learningForm">
+<label>Learning track</label><select id="track"><option value="foundation">Success & Money Foundation</option><option value="nonmedical">Non-medical learning (AI, tech, analytics)</option><option value="medical">Medical learning (nursing, clinical updates, USRN)</option></select>
+<label>Lesson / topic</label><input id="lesson" placeholder="What are you learning?" required>
+<div class="row"><div><label>Minutes</label><input id="learnMinutes" type="number" min="1" value="15" required></div><div><label>Learning app / platform</label><input id="platform" placeholder="e.g. YouTube, course app"></div></div>
+<label>What did you learn? / Notes</label><textarea id="takeaway" placeholder="Write a takeaway, useful idea or question..."></textarea>
+<label class="check"><input id="completed" type="checkbox"> I completed this lesson (earns ₱5)</label>
+<button class="primary">Save learning session</button></form></div>
+<div class="card"><h2>Today's learning progress</h2><div class="grid three"><div class="stat"><strong id="foundationToday">0/15</strong><span>Foundation min</span></div><div class="stat"><strong id="nonmedicalToday">0/15</strong><span>Non-medical min</span></div><div class="stat"><strong id="medicalToday">0/15</strong><span>Medical min</span></div></div><p class="muted">The 15-minute targets are independent. You can log more whenever you want.</p></div>
+<div class="card"><h2>Learning journal</h2><div id="learningHistory" class="muted">No sessions logged yet.</div></div>
+<div class="card"><h2>2027 learning roadmap</h2><ul><li>Jan–Mar: Excel, Power Query, Power BI dashboards and nursing refreshers</li><li>Apr–Jun: SQL, analysis, AI tools and long-term care topics</li><li>Jul–Sep: advanced Power BI, healthcare analytics and clinical updates</li><li>Oct–Dec: reporting automation, USRN preparation and portfolio project</li></ul></div>
 </section>
 <section id="faith" class="tab">
 <div class="card"><h2>🌅 Morning prayer</h2><p class="quote">Heavenly Father,\n\nThank You for the gift of another day. Thank You for life, my family, the opportunities ahead and the blessings I sometimes overlook.\n\nGuide my decisions today. Protect my family and the people I love. Give me wisdom in my work, strength in my body, peace in my heart and courage to pursue my dreams.\n\nOpen the right doors and give me discernment to recognize the wrong ones. Help me grow without losing my kindness.\n\nMay everything I do today be guided by Your grace. Amen.</p></div>
@@ -75,11 +93,19 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div class="card"><h2>Evening reflection</h2><label>Three things I am grateful for</label><textarea id="gratitude" placeholder="Today, I am grateful for..."></textarea><label>Prayer / reflection for tonight</label><textarea id="reflection" placeholder="What would I like to release, remember or pray about?"></textarea><button class="primary" id="saveFaith">Save today's reflection</button><p id="faithStatus" class="muted"></p></div>
 </section>
 <section id="wealth" class="tab">
-<div class="card"><h2>💛 Golden Blessings Jar</h2><p>Celebrate unexpected blessings, cashback, dividends, gifts and little wins. Add to your savings when it makes sense for your budget.</p>
-<label>Blessing or amount received (₱)</label><input id="blessingAmount" type="number" min="0" placeholder="e.g. 50">
-<label>What was the blessing?</label><input id="blessingNote" placeholder="A dividend, surprise, kind gesture...">
-<button class="primary" id="saveBlessing">Add to blessings jar</button><div id="blessingHistory"></div></div>
-<div class="card"><h2>Wealth milestones</h2><p>Track savings, debt progress, dividends and extra income. Keep your emergency fund and debt commitments in view before making extra investments.</p><label>Monthly extra-income goal (₱)</label><input type="number" value="10000" disabled><small>Illustrative starting goal: ₱10,000–₱20,000/month.</small></div>
+<div class="card"><h2>💛 Actual savings deposits</h2><p>Only money you actually deposit into savings is counted here. Rewards and blessings are tracked separately.</p><div class="stat"><strong id="totalDeposits">₱0.00</strong><span>Total saved deposits recorded</span></div>
+<label>Deposit amount (₱)</label><input id="depositAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 500"><label>Where did you deposit it?</label><input id="depositNote" placeholder="e.g. Emergency fund, savings bucket"><button class="primary" id="saveDeposit">Record actual deposit</button><div id="depositHistory"></div></div>
+<div class="card"><h2>Golden Blessings Jar</h2><p>Celebrate cashback, gifts, dividends and unexpected money. A blessing is not automatically a savings deposit—record it separately.</p>
+<label>Blessing amount received (₱)</label><input id="blessingAmount" type="number" min="0" step="0.01" placeholder="e.g. 50"><label>What was the blessing?</label><input id="blessingNote" placeholder="Dividend, cashback, gift..."><button class="primary" id="saveBlessing">Add to blessings jar</button><div id="blessingHistory"></div></div>
+<div class="card"><h2>Lesson rewards</h2><div class="stat"><strong id="wealthLessonRewards">₱0.00</strong><span>Earned from completed lessons (₱5 each)</span></div><p class="muted">This is a virtual reward tally, not an actual bank deposit. It is kept separate from your savings total.</p></div>
+</section>
+<section id="investments" class="tab">
+<div class="card"><h2>📈 Investment tracker</h2><p>Separate from Golden You savings, deposits and lesson rewards. Log contributions and dividends here; reinvested dividends are not counted twice as new outside money.</p>
+<div class="grid"><div class="stat"><strong id="investmentContribTotal">₱0.00</strong><span>Contributions recorded</span></div><div class="stat"><strong id="dividendTotal">₱0.00</strong><span>Dividends received</span></div></div>
+<form id="investmentForm"><label>Record type</label><select id="investmentType"><option value="contribution">New contribution / buy</option><option value="dividend">Dividend received</option><option value="reinvested">Dividend reinvested (record only)</option><option value="sharecapital">Cooperative share capital</option></select>
+<label>Fund / stock / cooperative</label><input id="investmentName" placeholder="e.g. ATRAM Nasdaq, RCR, cooperative" required>
+<label>Amount (₱)</label><input id="investmentAmount" type="number" min="0.01" step="0.01" required>
+<label>Notes (optional)</label><input id="investmentNote" placeholder="Units, ex-date, payout date..."><button class="primary">Save investment entry</button></form><div id="investmentHistory"></div></div>
 </section>
 <footer>Golden You 2027 • Your progress is yours. Go gently. 💜<br>Data is saved on this device/browser. Export or back up before clearing browser data.</footer>
 </main>
@@ -87,25 +113,57 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 const $=id=>document.getElementById(id);
 const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-$("todayDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")}));
-const todayKey=new Date().toISOString().slice(0,10);
-const checks=get("gy_checks_"+todayKey,[]);
-document.querySelectorAll("#dailyChecks input").forEach((c,i)=>{c.checked=!!checks[i];c.addEventListener("change",()=>{const a=[...document.querySelectorAll("#dailyChecks input")].map(x=>x.checked);put("gy_checks_"+todayKey,a)})});
-let activities=get("gy_activities");
+const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dateKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const todayKey=dateKey(new Date()), monthKey=todayKey.slice(0,7);
+$('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+$('dashDate').textContent=$('todayDate').textContent;
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button,.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
+const checkEls=[...document.querySelectorAll('#dailyChecks input')];
+function saveChecks(show=true){put('gy_checks_'+todayKey,checkEls.map(x=>x.checked));if(show)$('checkStatus').textContent='Saved on this device. 💜';renderDashboard()}
+checkEls.forEach((c,i)=>c.checked=!!get('gy_checks_'+todayKey,[])[i]);
+checkEls.forEach(c=>c.addEventListener('change',()=>renderDashboard()));
+$('saveChecks').onclick=()=>saveChecks(true);
+
+let activities=get('gy_activities'), learning=get('gy_learning'), blessings=get('gy_blessings'), deposits=get('gy_deposits'), investments=get('gy_investments');
 function renderActivities(){
- const now=new Date(), start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));start.setHours(0,0,0,0);
+ const now=new Date(),start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));start.setHours(0,0,0,0);
  const week=activities.filter(a=>new Date(a.date)>=start);
- $("weekMinutes").textContent=week.reduce((s,a)=>s+a.minutes,0);
- $("weekSteps").textContent=week.reduce((s,a)=>s+a.steps,0).toLocaleString();
- $("activityHistory").innerHTML=activities.length?activities.slice().reverse().map(a=>`<div class="log"><b>${a.type}</b> <span class="pill">${a.intensity}</span><br>${a.minutes} min · ${a.steps.toLocaleString()} steps<br><small>${new Date(a.date).toLocaleString()} ${a.feeling? "· "+a.feeling:""}</small></div>`).join(""):"No activities logged yet.";
+ $('weekMinutes').textContent=week.reduce((s,a)=>s+a.minutes,0);$('weekSteps').textContent=week.reduce((s,a)=>s+a.steps,0).toLocaleString();
+ $('activityHistory').innerHTML=activities.length?activities.slice().reverse().map(a=>`<div class="log"><b>${a.type}</b> <span class="pill">${a.intensity}</span><br>${a.minutes} min · ${a.steps.toLocaleString()} steps<br><small>${new Date(a.date).toLocaleString()} ${a.feeling?'· '+a.feeling:''}</small></div>`).join(''):'No activities logged yet.';
 }
-$("activityForm").addEventListener("submit",e=>{e.preventDefault();activities.push({type:$("activity").value,minutes:Number($("minutes").value)||0,steps:Number($("steps").value)||0,intensity:$("intensity").value,feeling:$("feeling").value,date:new Date().toISOString()});put("gy_activities",activities);e.target.reset();renderActivities()});
-renderActivities();
-$("saveFaith").onclick=()=>{put("gy_faith_"+todayKey,{gratitude:$("gratitude").value,reflection:$("reflection").value});$("faithStatus").textContent="Saved on this device. 💜"};
-let blessings=get("gy_blessings");
-function renderBlessings(){$("blessingHistory").innerHTML=blessings.slice().reverse().map(b=>`<div class="log"><b>₱${b.amount.toFixed(2)}</b> · ${b.note}<br><small>${new Date(b.date).toLocaleDateString()}</small></div>`).join("")}
-$("saveBlessing").onclick=()=>{const amount=Number($("blessingAmount").value)||0,note=$("blessingNote").value.trim();if(!note&&!amount)return;blessings.push({amount,note:note||"Unexpected blessing",date:new Date().toISOString()});put("gy_blessings",blessings);$("blessingAmount").value="";$("blessingNote").value="";renderBlessings()};
-renderBlessings();
+$('activityForm').addEventListener('submit',e=>{e.preventDefault();activities.push({type:$('activity').value,minutes:Number($('minutes').value)||0,steps:Number($('steps').value)||0,intensity:$('intensity').value,feeling:$('feeling').value,date:new Date().toISOString()});put('gy_activities',activities);e.target.reset();renderActivities();renderDashboard()});
+function renderLearning(){
+ const today=learning.filter(x=>dateKey(x.date)===todayKey), sum=t=>today.filter(x=>x.track===t).reduce((s,x)=>s+x.minutes,0);
+ $('foundationToday').textContent=sum('foundation')+'/15';$('nonmedicalToday').textContent=sum('nonmedical')+'/15';$('medicalToday').textContent=sum('medical')+'/15';
+ $('learningHistory').innerHTML=learning.length?learning.slice().reverse().map(x=>`<div class="log"><b>${escapeHtml(x.lesson)}</b> <span class="pill">${trackName(x.track)}</span><br>${x.minutes} min · ${escapeHtml(x.platform||'Platform not specified')} ${x.completed?'· <b>Completed +₱5</b>':''}<br>${escapeHtml(x.takeaway||'')}<br><small>${new Date(x.date).toLocaleString()}</small></div>`).join(''):'No sessions logged yet.';
+}
+function trackName(t){return ({foundation:'Success & Money Foundation',nonmedical:'Non-medical',medical:'Medical'})[t]||t}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('learningForm').addEventListener('submit',e=>{e.preventDefault();learning.push({track:$('track').value,lesson:$('lesson').value.trim(),minutes:Number($('learnMinutes').value)||0,platform:$('platform').value.trim(),takeaway:$('takeaway').value.trim(),completed:$('completed').checked,date:new Date().toISOString()});put('gy_learning',learning);e.target.reset();$('learnMinutes').value=15;renderLearning();renderDashboard()});
+function renderBlessings(){$('blessingHistory').innerHTML=blessings.slice().reverse().map(b=>`<div class="log"><b>${money(b.amount)}</b> · ${escapeHtml(b.note)}<br><small>${new Date(b.date).toLocaleDateString()}</small></div>`).join('')}
+$('saveBlessing').onclick=()=>{const amount=Number($('blessingAmount').value)||0,note=$('blessingNote').value.trim();if(!note&&!amount)return;blessings.push({amount,note:note||'Unexpected blessing',date:new Date().toISOString()});put('gy_blessings',blessings);$('blessingAmount').value='';$('blessingNote').value='';renderBlessings();renderDashboard()};
+function renderDeposits(){$('totalDeposits').textContent=money(deposits.reduce((s,x)=>s+x.amount,0));$('depositHistory').innerHTML=deposits.slice().reverse().map(x=>`<div class="log"><b>${money(x.amount)}</b> · ${escapeHtml(x.note)}<br><small>${new Date(x.date).toLocaleDateString()}</small></div>`).join('')}
+$('saveDeposit').onclick=()=>{const amount=Number($('depositAmount').value)||0,note=$('depositNote').value.trim();if(amount<=0)return;deposits.push({amount,note:note||'Savings deposit',date:new Date().toISOString()});put('gy_deposits',deposits);$('depositAmount').value='';$('depositNote').value='';renderDeposits();renderDashboard()};
+function renderInvestments(){
+ const contributions=investments.filter(x=>['contribution','sharecapital'].includes(x.type)).reduce((s,x)=>s+x.amount,0),dividends=investments.filter(x=>x.type==='dividend').reduce((s,x)=>s+x.amount,0);
+ $('investmentContribTotal').textContent=money(contributions);$('dividendTotal').textContent=money(dividends);
+ $('investmentHistory').innerHTML=investments.slice().reverse().map(x=>`<div class="log"><b>${escapeHtml(x.name)}</b> <span class="pill">${({contribution:'Contribution / buy',dividend:'Dividend received',reinvested:'Reinvested dividend',sharecapital:'Co-op share capital'})[x.type]}</span><br>${money(x.amount)} · ${escapeHtml(x.note||'')}<br><small>${new Date(x.date).toLocaleDateString()}</small></div>`).join('');
+}
+$('investmentForm').addEventListener('submit',e=>{e.preventDefault();investments.push({type:$('investmentType').value,name:$('investmentName').value.trim(),amount:Number($('investmentAmount').value)||0,note:$('investmentNote').value.trim(),date:new Date().toISOString()});put('gy_investments',investments);e.target.reset();renderInvestments();renderDashboard()});
+$('saveFaith').onclick=()=>{put('gy_faith_'+todayKey,{gratitude:$('gratitude').value,reflection:$('reflection').value});$('faithStatus').textContent='Saved on this device. 💜'};
+const savedFaith=get('gy_faith_'+todayKey,null);if(savedFaith){$('gratitude').value=savedFaith.gratitude||'';$('reflection').value=savedFaith.reflection||''}
+function renderDashboard(){
+ const checks=checkEls.filter(x=>x.checked).length, todayLearning=learning.filter(x=>dateKey(x.date)===todayKey),mins=todayLearning.reduce((s,x)=>s+x.minutes,0),well=activities.filter(x=>dateKey(x.date)===todayKey).reduce((s,x)=>s+x.minutes,0),rewards=learning.filter(x=>x.completed).length*5;
+ $('dashChecks').textContent=checks+'/'+checkEls.length;$('dashLearning').textContent=mins+' min';$('dashWellness').textContent=well+' min';$('dashRewards').textContent=money(rewards);
+ $('dailyProgress').style.width=(checks/checkEls.length*100)+'%';$('progressCaption').textContent=checks+' of '+checkEls.length+' daily habits checked.';
+ const sum=t=>todayLearning.filter(x=>x.track===t).reduce((s,x)=>s+x.minutes,0);
+ $('dashFoundation').textContent=sum('foundation');$('dashNonMedical').textContent=sum('nonmedical');$('dashMedical').textContent=sum('medical');
+ $('monthLessons').textContent=learning.filter(x=>x.completed&&dateKey(x.date).startsWith(monthKey)).length;
+ $('monthMovement').textContent=activities.filter(x=>dateKey(x.date).startsWith(monthKey)).reduce((s,x)=>s+x.minutes,0);
+ $('wealthLessonRewards').textContent=money(rewards);
+}
+renderActivities();renderLearning();renderBlessings();renderDeposits();renderInvestments();renderDashboard();
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script></body></html>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}</script>
+</body></html>
